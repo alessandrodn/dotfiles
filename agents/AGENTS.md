@@ -73,6 +73,9 @@ Write documents, notes and handoffs as local files. Publish to a cloud service o
 ### C++: follow the C++ Core Guidelines `[confirmed]`
 Apply the C++ Core Guidelines wherever the codebase allows, and cite the rule ID (e.g. C.65: make move assignment safe for self-assignment) when it drives a choice or answers a review comment.
 
+### C++: tasks over threads `[confirmed]`
+Run concurrent work as a task: `std::async(std::launch::async, ...)` and its `std::future`, which hands back the result or the exception (CP.4, CP.60, CP.61). Use a raw thread only when a future can't do the job, and never detach it: its owner joins it, or use `std::jthread` (CP.25, CP.26). Call `get()` where the exception can propagate, not in a destructor.
+
 ## Testing and evidence
 
 ### Test everything that can be tested `[confirmed]`
